@@ -215,7 +215,7 @@ public static class CpUtils{
             if (commonData[i].inputBuffer_RemainingTime <= 0)
                 continue;
             commonData[i].inputBuffer_RemainingTime -= dt;
-            //Debug.Log("remaining time: " + remainingTime);
+            Debug.Log("remaining time: " + commonData[i].inputBuffer_RemainingTime);
             // Clear input if buffer time passed.
             if (commonData[i].inputBuffer_RemainingTime <= 0)
                 InputBufferUtils.Clear(

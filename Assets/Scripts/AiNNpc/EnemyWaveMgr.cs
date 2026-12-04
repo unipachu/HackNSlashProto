@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using TMPro;
 
 /// <summary>
 /// Responsible for spawning enemies.
@@ -11,8 +12,13 @@ public class EnemyWaveMgr : Singleton<EnemyWaveMgr> {
     [Header("Spawn Points")]
     [SerializeField] EnemySpawnPt[] spawnPoints;
 
+    [Header("Enemy Kill Counter")]
+    // TODO: Quickly put together.
+    [SerializeField] TMP_Text killCounter;
+
     int currentWaveIndex = -1;
     int currentEnemyCount;
+    int killedEnemies;
     int nextSpawnPtI;
     float nextWaveTime;
     bool spawningWavesStarted;
@@ -52,6 +58,8 @@ public class EnemyWaveMgr : Singleton<EnemyWaveMgr> {
         => currentWaveIndex + 1 < waveConfig.waves.Length;
 
     public void OnEnemyDied(ICp cp) {
+        killedEnemies++;
+        killCounter.text = killedEnemies + " Enemies Killed";
         cp.CommonData.action_Died -= OnEnemyDied;
         currentEnemyCount--;
         if (currentEnemyCount == 0 && spawningWave == false && !HasNextWave())

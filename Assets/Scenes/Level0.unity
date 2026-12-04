@@ -3692,6 +3692,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 6614ad18d4cf52e4ea44f1945b31fad9, type: 2}
     - target: {fileID: 5715498114011593483, guid: 22837e6ef34d8064f8af3e09e2b82cac, type: 3}
+      propertyPath: killCounter
+      value: 
+      objectReference: {fileID: 1803461963}
+    - target: {fileID: 5715498114011593483, guid: 22837e6ef34d8064f8af3e09e2b82cac, type: 3}
       propertyPath: 'spawnPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 811341118}
